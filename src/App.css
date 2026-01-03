@@ -1,38 +1,267 @@
+* {
+  box-sizing: border-box;
+}
+
+/* 팬톤 Cloud Dancer 색상 팔레트 */
+:root {
+  --cloud-dancer-main: #E8DCC6;
+  --cloud-dancer-light: #F5EDE0;
+  --cloud-dancer-dark: #D4C4B0;
+  --cloud-dancer-accent: #C9B8A3;
+  --text-primary: #4A4A4A;
+  --text-secondary: #6B6B6B;
+  --text-light: #8B8B8B;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
   min-height: 100vh;
+  background: linear-gradient(180deg, var(--cloud-dancer-light) 0%, var(--cloud-dancer-main) 100%);
+  padding: 0;
+  margin: 0;
+}
+
+.app-header {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  background: var(--cloud-dancer-main);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+.app-subtitle {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.app-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.posts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* 게시물 카드 */
+.post-card {
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(232, 220, 198, 0.3);
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* 날짜와 시각 */
+.post-header {
+  padding: 1.2rem 1.5rem;
+  background: linear-gradient(135deg, var(--cloud-dancer-light) 0%, var(--cloud-dancer-main) 100%);
+  border-bottom: 1px solid rgba(232, 220, 198, 0.5);
+}
+
+.date-time {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.date {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.time {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--cloud-dancer-accent);
+}
+
+/* 강아지 사진 */
+.post-image {
+  width: 100%;
+  padding: 0;
+}
+
+.image-placeholder {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--cloud-dancer-light) 0%, var(--cloud-dancer-main) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  min-height: 250px;
+  position: relative;
+  overflow: hidden;
 }
 
-.App-link {
-  color: #61dafb;
+.image-placeholder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.1) 10px,
+    rgba(255, 255, 255, 0.1) 20px
+  );
+  opacity: 0.3;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
+.placeholder-icon {
+  font-size: 4rem;
+  margin-bottom: 0.8rem;
+  opacity: 0.5;
+  position: relative;
+  z-index: 1;
+}
+
+.placeholder-text {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* 강아지의 말 */
+.post-speech {
+  padding: 1.5rem;
+  background: white;
+}
+
+.speech-bubble {
+  position: relative;
+  background: var(--cloud-dancer-light);
+  border-radius: 18px;
+  padding: 1.5rem;
+  border-left: 4px solid var(--cloud-dancer-accent);
+}
+
+.speech-text {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* 로딩 인디케이터 */
+.loading-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--cloud-dancer-main);
+  border-top-color: var(--cloud-dancer-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+.loading-indicator p {
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--text-light);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .app-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .app-header {
+    padding: 2rem 1rem;
+  }
+
+  .app-main {
+    padding: 1.5rem 1rem;
+  }
+
+  .posts-container {
+    gap: 1.5rem;
+  }
+
+  .post-header {
+    padding: 1rem 1.2rem;
+  }
+
+  .date {
+    font-size: 0.85rem;
+  }
+
+  .time {
+    font-size: 0.8rem;
+  }
+
+  .image-placeholder {
+    min-height: 200px;
+  }
+
+  .placeholder-icon {
+    font-size: 3rem;
+  }
+
+  .post-speech {
+    padding: 1.2rem;
+  }
+
+  .speech-bubble {
+    padding: 1.2rem;
+  }
+
+  .speech-text {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .posts-container {
+    gap: 2.5rem;
   }
 }
